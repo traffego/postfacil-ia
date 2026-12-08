@@ -362,7 +362,7 @@ defined( 'ABSPATH' ) || exit;
                 ⚡ Assinar agora e liberar acesso
             </a>
             <div style="font-size: 11px; color: rgba(248, 250, 252, 0.5); margin-top: 8px;">
-                Pagamento seguro via <strong>Asaas</strong>, <strong>SyncPay</strong> ou <strong>Mercado Pago</strong> (PIX e Cartão)
+                Pagamento seguro via <strong>Mercado Pago</strong> (PIX e Cartão)
             </div>
         <?php else : ?>
             <a href="#" class="cta-btn" style="opacity:.5; cursor:not-allowed;" onclick="return false;">
