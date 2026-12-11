@@ -59,7 +59,7 @@ if ( isset( $_POST['action_save'] ) && wp_verify_nonce( $_POST['_wpnonce'], 'wpa
 // ── Ler chave atual ────────────────────────────────────────────────────────────
 $enc_key     = WPAIP_Settings::get( 'license_key', '' );
 $current_key = trim( WPAIP_Security::decrypt( $enc_key ) );
-$server_url  = WPAIP_Settings::get( 'license_server_url', 'https://olive-locust-173119.hostingersite.com/license-server-wp-post/' );
+$server_url  = WPAIP_Settings::get( 'license_server_url', WPAIP_LICENSE_SERVER_URL );
 
 ?><!DOCTYPE html>
 <html lang="pt-BR">

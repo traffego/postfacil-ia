@@ -14,10 +14,11 @@
 defined( 'ABSPATH' ) || exit;
 
 // ── Constantes ───────────────────────────────────────────────────────────────
-define( 'WPAIP_VERSION',   '1.0.2' );
-define( 'WPAIP_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
-define( 'WPAIP_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
-define( 'WPAIP_SLUG',      'wp-ai-publisher' );
+define( 'WPAIP_VERSION',            '1.0.2' );
+define( 'WPAIP_PLUGIN_DIR',         plugin_dir_path( __FILE__ ) );
+define( 'WPAIP_PLUGIN_URL',         plugin_dir_url( __FILE__ ) );
+define( 'WPAIP_SLUG',               'wp-ai-publisher' );
+define( 'WPAIP_LICENSE_SERVER_URL', 'https://olive-locust-173119.hostingersite.com/license-server-wp-post/' );
 
 // ── Autoload ──────────────────────────────────────────────────────────────────
 spl_autoload_register( function ( string $class ): void {

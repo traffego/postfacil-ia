@@ -250,7 +250,7 @@ class WPAIP_Settings {
             'enable_gemini_search'       => '0',
             // Licenciamento Externo
             'license_key'         => '',
-            'license_server_url'  => 'https://olive-locust-173119.hostingersite.com/license-server-wp-post/',
+            'license_server_url'  => WPAIP_LICENSE_SERVER_URL,
             'license_cache_hours' => 24,
             'preferred_gateway'   => 'auto',
         ];

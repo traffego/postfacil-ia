@@ -9,7 +9,7 @@ class WPAIP_Paywall {
 
     const CACHE_META_KEY = 'wpaip_license_access';
     const CACHE_TIME_KEY = 'wpaip_license_access_ts';
-    const DEFAULT_SERVER = 'https://olive-locust-173119.hostingersite.com/license-server-wp-post/';
+    const DEFAULT_SERVER = WPAIP_LICENSE_SERVER_URL;
 
     public static function init(): void {
         add_action( 'admin_init', [ __CLASS__, 'check_access' ] );
@@ -217,9 +217,17 @@ class WPAIP_Paywall {
 
     // ── Página de bloqueio ────────────────────────────────────────────────────
 
+    /**
+     * Retorna a URL de checkout no servidor de licenças configurado.
+     */
+    public static function get_checkout_url(): string {
+        $server_url = WPAIP_Settings::get( 'license_server_url', self::DEFAULT_SERVER );
+
+        return rtrim( $server_url ?: self::DEFAULT_SERVER, '/' ) . '/checkout.php';
+    }
+
     public static function render_blocked_page(): void {
-        $server_url   = WPAIP_Settings::get( 'license_server_url', self::DEFAULT_SERVER );
-        $payment_link = esc_url( rtrim( $server_url ?: self::DEFAULT_SERVER, '/' ) . '/checkout.php' );
+        $payment_link = esc_url( self::get_checkout_url() );
         require_once WPAIP_PLUGIN_DIR . 'admin/views/paywall-page.php';
     }
 }

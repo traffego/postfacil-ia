@@ -28,7 +28,7 @@ foreach ( $all_providers_keys as $pk ) {
     <?php
     $decrypted_lic_key = WPAIP_Security::decrypt( WPAIP_Settings::get( 'license_key', '' ) );
     $masked_key        = ! empty( $decrypted_lic_key ) ? substr( $decrypted_lic_key, 0, 10 ) . '••••-••••-' . substr( $decrypted_lic_key, -4 ) : 'Sem Licença Ativa';
-    $buy_url           = 'https://olive-locust-173119.hostingersite.com/license-server-wp-post/checkout.php';
+    $buy_url           = WPAIP_Paywall::get_checkout_url();
     $clean_domain      = preg_replace( '/^https?:\/\//i', '', get_site_url() );
     ?>
 
