@@ -171,6 +171,11 @@ class WPAIP_Paywall {
      * Endpoint AJAX para ativar licença diretamente da página de paywall.
      */
     public static function ajax_activate_paywall_license(): void {
+        if ( ! current_user_can( 'manage_options' ) ) {
+            wp_send_json_error( [ 'message' => 'Sem permissão para ativar licença neste site.' ], 403 );
+            return;
+        }
+
         // Verificação de nonce com resposta JSON (não mata a requisição com -1)
         $nonce = sanitize_text_field( $_POST['nonce'] ?? '' );
         if ( empty( $nonce ) || ! wp_verify_nonce( $nonce, 'wpaip_paywall_nonce' ) ) {
