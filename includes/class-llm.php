@@ -60,13 +60,13 @@ class WPAIP_LLM {
 
         if ( empty( $options['model'] ) ) {
             if ( $provider === 'openai' ) {
-                $options['model'] = WPAIP_Settings::get( 'openai_model', 'gpt-4o' );
+                $options['model'] = WPAIP_Settings::get( 'openai_model', 'gpt-6.2-sol' );
             } elseif ( $provider === 'gemini' ) {
-                $options['model'] = WPAIP_Settings::get( 'gemini_model', 'gemini-2.5-flash' );
+                $options['model'] = WPAIP_Settings::get( 'gemini_model', 'gemini-3.8-flash' );
             } elseif ( $provider === 'anthropic' ) {
-                $options['model'] = WPAIP_Settings::get( 'anthropic_model', 'claude-sonnet-4-5' );
+                $options['model'] = WPAIP_Settings::get( 'anthropic_model', 'claude-sonnet-5-5' );
             } elseif ( $provider === 'deepseek' ) {
-                $options['model'] = WPAIP_Settings::get( 'deepseek_model', 'deepseek-chat' );
+                $options['model'] = WPAIP_Settings::get( 'deepseek_model', 'deepseek-flash' );
             } elseif ( $provider === 'cloudflare' ) {
                 $options['model'] = WPAIP_Settings::get( 'cloudflare_model', '@cf/meta/llama-3.3-70b-instruct-fp8' );
             }

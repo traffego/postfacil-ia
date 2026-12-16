@@ -172,25 +172,24 @@
     // Init
     updateTextModelVisibility($('#wpaip-default-llm').val());
 
-    // ── Modelos de imagem visíveis condicionalmente (Hugging Face / Poe) ─────
+    // ── Modelos de imagem visíveis condicionalmente por provider ───────────────
+
+    const imageModelWrappers = {
+        huggingface: '#wpaip-hf-model-wrapper',
+        poe:         '#wpaip-poe-model-wrapper',
+        dalle3:      '#wpaip-openai-image-model-wrapper',
+        openai:      '#wpaip-openai-image-model-wrapper',
+        gemini:      '#wpaip-gemini-image-model-wrapper',
+        apiframe:    '#wpaip-apiframe-model-wrapper',
+        cloudflare:  '#wpaip-cloudflare-image-model-wrapper',
+    };
 
     function updateImageModelVisibility(provider) {
-        $('#wpaip-hf-model-wrapper').hide();
-        $('#wpaip-poe-model-wrapper').hide();
-        $('#wpaip-openai-image-model-wrapper').hide();
-        $('#wpaip-apiframe-model-wrapper').hide();
-        $('#wpaip-cloudflare-image-model-wrapper').hide();
-
-        if (provider === 'huggingface') {
-            $('#wpaip-hf-model-wrapper').show();
-        } else if (provider === 'poe') {
-            $('#wpaip-poe-model-wrapper').show();
-        } else if (provider === 'dalle3' || provider === 'openai') {
-            $('#wpaip-openai-image-model-wrapper').show();
-        } else if (provider === 'apiframe') {
-            $('#wpaip-apiframe-model-wrapper').show();
-        } else if (provider === 'cloudflare') {
-            $('#wpaip-cloudflare-image-model-wrapper').show();
+        Object.values(imageModelWrappers).forEach(function (selector) {
+            $(selector).hide();
+        });
+        if (imageModelWrappers[provider]) {
+            $(imageModelWrappers[provider]).show();
         }
     }
 

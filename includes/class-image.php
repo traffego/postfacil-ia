@@ -115,6 +115,8 @@ class WPAIP_Image {
                 $options['model'] = WPAIP_Settings::get( 'huggingface_image_model', 'black-forest-labs/FLUX.1-schnell' );
             } elseif ( $provider === 'poe' ) {
                 $options['model'] = WPAIP_Settings::get( 'poe_image_bot', 'FLUX-schnell' );
+            } elseif ( $provider === 'dalle3' || $provider === 'openai' ) {
+                $options['model'] = WPAIP_Settings::get( 'openai_image_model', 'dall-e-3' );
             } elseif ( $provider === 'gemini' ) {
                 $options['model'] = WPAIP_Settings::get( 'gemini_image_model', 'gemini-2.5-flash-image' );
             } elseif ( $provider === 'apiframe' ) {

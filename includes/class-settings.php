@@ -130,11 +130,11 @@ class WPAIP_Settings {
         $clean['default_image'] = sanitize_text_field( $input['default_image'] ?? 'pollinations' );
 
         // Modelo padrão por provider
-        $clean['openai_model']            = sanitize_text_field( $input['openai_model']            ?? 'gpt-4o' );
-        $clean['gemini_model']            = sanitize_text_field( $input['gemini_model']            ?? 'gemini-2.5-flash' );
-        $clean['gemini_image_model']      = sanitize_text_field( $input['gemini_image_model']      ?? 'imagen-3.0-generate-002' );
-        $clean['anthropic_model']         = sanitize_text_field( $input['anthropic_model']         ?? 'claude-sonnet-4-5' );
-        $clean['deepseek_model']          = sanitize_text_field( $input['deepseek_model']          ?? 'deepseek-chat' );
+        $clean['openai_model']            = sanitize_text_field( $input['openai_model']            ?? 'gpt-6.2-sol' );
+        $clean['gemini_model']            = sanitize_text_field( $input['gemini_model']            ?? 'gemini-3.8-flash' );
+        $clean['gemini_image_model']      = sanitize_text_field( $input['gemini_image_model']      ?? 'gemini-2.5-flash-image' );
+        $clean['anthropic_model']         = sanitize_text_field( $input['anthropic_model']         ?? 'claude-sonnet-5-5' );
+        $clean['deepseek_model']          = sanitize_text_field( $input['deepseek_model']          ?? 'deepseek-flash' );
         $clean['cloudflare_model']        = sanitize_text_field( $input['cloudflare_model']        ?? '@cf/meta/llama-3.3-70b-instruct-fp8' );
         $clean['openai_image_model']      = sanitize_text_field( $input['openai_image_model']      ?? 'dall-e-3' );
         $clean['huggingface_image_model'] = sanitize_text_field( $input['huggingface_image_model'] ?? 'black-forest-labs/FLUX.1-schnell' );
@@ -233,11 +233,11 @@ class WPAIP_Settings {
             'cloudflare_api_token'    => '',
             'default_llm'             => 'openai',
             'default_image'           => 'pollinations',
-            'openai_model'            => 'gpt-4o',
-            'gemini_model'            => 'gemini-2.5-flash',
+            'openai_model'            => 'gpt-6.2-sol',
+            'gemini_model'            => 'gemini-3.8-flash',
             'gemini_image_model'      => 'gemini-2.5-flash-image',
-            'anthropic_model'         => 'claude-sonnet-4-5',
-            'deepseek_model'          => 'deepseek-chat',
+            'anthropic_model'         => 'claude-sonnet-5-5',
+            'deepseek_model'          => 'deepseek-flash',
             'cloudflare_model'        => '@cf/meta/llama-3.3-70b-instruct-fp8',
             'openai_image_model'      => 'dall-e-3',
             'huggingface_image_model' => 'black-forest-labs/FLUX.1-schnell',

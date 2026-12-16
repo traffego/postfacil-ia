@@ -449,18 +449,28 @@ foreach ( $all_providers_keys as $pk ) {
                     <?php
                     $model_opts = [
                         'openai_model'     => [ 'label' => 'OpenAI',    'provider' => 'openai',    'opts' => [
+                            'gpt-6.3-astra', 'gpt-6.2-sol', 'gpt-6.1-terra', 'gpt-6-luna',
                             'gpt-5.6-sol', 'gpt-5.6-terra', 'gpt-5.6-luna',
                             'gpt-5.5-pro', 'gpt-5.5',
                             'gpt-5.4-pro', 'gpt-5.4', 'gpt-5.4-mini', 'gpt-5.4-nano',
                             'gpt-5-pro', 'gpt-5', 'gpt-5-mini', 'gpt-5-nano',
                             'gpt-4.1', 'gpt-4.1-mini', 'gpt-4.1-nano',
                             'gpt-4o', 'gpt-4o-mini',
-                            'o3', 'o3-mini', 'o4-mini', 'o1',
-                            'gpt-3.5-turbo',
+                            'o3', 'o4-mini', 'o3-mini', 'o1',
                         ] ],
-                        'gemini_model'     => [ 'label' => 'Gemini',    'provider' => 'gemini',    'opts' => [ 'gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-2.0-flash', 'gemini-1.5-flash', 'gemini-1.5-pro' ] ],
-                        'anthropic_model'  => [ 'label' => 'Claude',    'provider' => 'anthropic', 'opts' => [ 'claude-sonnet-4-5', 'claude-opus-4-5', 'claude-haiku-3-5' ] ],
-                        'deepseek_model'   => [ 'label' => 'DeepSeek',  'provider' => 'deepseek',  'opts' => [ 'deepseek-chat', 'deepseek-reasoner' ] ],
+                        'gemini_model'     => [ 'label' => 'Gemini',    'provider' => 'gemini',    'opts' => [
+                            'gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite',
+                            'gemini-flash-latest', 'gemini-3.1-pro-preview', 'gemini-3-flash-preview',
+                            'gemini-2.5-flash', 'gemini-2.5-pro', 'gemini-2.0-flash',
+                        ] ],
+                        'anthropic_model'  => [ 'label' => 'Claude',    'provider' => 'anthropic', 'opts' => [
+                            'claude-sonnet-5-5', 'claude-opus-5-5', 'claude-haiku-5-5', 'claude-fable-5-2',
+                            'claude-sonnet-4-5', 'claude-opus-4-5', 'claude-haiku-3-5',
+                        ] ],
+                        'deepseek_model'   => [ 'label' => 'DeepSeek',  'provider' => 'deepseek',  'opts' => [
+                            'deepseek-flash', 'deepseek-v4-pro',
+                            'deepseek-chat', 'deepseek-reasoner',
+                        ] ],
                         'cloudflare_model' => [ 'label' => 'Cloudflare Workers AI', 'provider' => 'cloudflare', 'opts' => [
                             '@cf/meta/llama-3.3-70b-instruct-fp8',
                             '@cf/deepseek-ai/deepseek-r1-distill-qwen-32b',
@@ -527,8 +537,8 @@ foreach ( $all_providers_keys as $pk ) {
                         <label for="wpaip-default-image" style="font-weight:700; color:#c4b5fd; margin-bottom:6px; display:block; font-size:12px; text-transform:uppercase; letter-spacing:0.05em;"><?php _e( 'Provider de Imagem', 'wp-ai-publisher' ); ?></label>
                         <select id="wpaip-default-image" name="<?php echo WPAIP_Settings::OPTION_KEY; ?>[default_image]" class="wpaip-dark-input" style="width:100%;">
                             <option value="pollinations" <?php selected( $opts['default_image'], 'pollinations' ); ?>>Pollinations AI (Grátis — Sem Chave)</option>
-                            <option value="dalle3"       <?php selected( $opts['default_image'], 'dalle3'       ); ?>>OpenAI (DALL-E 3 / DALL-E 2 / GPT Image 2)</option>
-                            <option value="gemini"       <?php selected( $opts['default_image'], 'gemini'       ); ?>>Imagen 3 (Gemini)</option>
+                            <option value="dalle3"       <?php selected( $opts['default_image'], 'dalle3'       ); ?>>OpenAI (GPT Image / DALL-E 3)</option>
+                            <option value="gemini"       <?php selected( $opts['default_image'], 'gemini'       ); ?>>Google Gemini (Gemini 3 Pro Image / 2.5 Flash)</option>
                             <option value="huggingface"  <?php selected( $opts['default_image'], 'huggingface'  ); ?>>Hugging Face (Grátis — Com Chave)</option>
                             <option value="poe"          <?php selected( $opts['default_image'], 'poe'          ); ?>>Poe.com (Com Chave)</option>
                             <option value="apiframe"     <?php selected( $opts['default_image'], 'apiframe'     ); ?>>APIFrame.ai (Midjourney v6 / Grok / FLUX 2)</option>
@@ -578,9 +588,26 @@ foreach ( $all_providers_keys as $pk ) {
                             style="width:100%;"
                         >
                             <?php $saved_openai_img = $opts['openai_image_model'] ?? 'dall-e-3'; ?>
+                            <option value="gpt-image-2" <?php selected( $saved_openai_img, 'gpt-image-2' ); ?>>GPT Image 2 (Nova Geração Multimodal)</option>
+                            <option value="gpt-image-1.5" <?php selected( $saved_openai_img, 'gpt-image-1.5' ); ?>>GPT Image 1.5 (Alta Fidelidade)</option>
+                            <option value="gpt-image-1" <?php selected( $saved_openai_img, 'gpt-image-1' ); ?>>GPT Image 1</option>
                             <option value="dall-e-3" <?php selected( $saved_openai_img, 'dall-e-3' ); ?>>DALL-E 3 (Alta Definição — 1792x1024)</option>
                             <option value="dall-e-2" <?php selected( $saved_openai_img, 'dall-e-2' ); ?>>DALL-E 2 (Rápido e Econômico — 1024x1024)</option>
-                            <option value="gpt-image-2" <?php selected( $saved_openai_img, 'gpt-image-2' ); ?>>GPT Image 2 (Nova Geração Multimodal)</option>
+                        </select>
+                    </div>
+
+                    <!-- Modelo Gemini Image -->
+                    <div id="wpaip-gemini-image-model-wrapper" style="<?php echo ( $opts['default_image'] === 'gemini' ) ? '' : 'display:none;'; ?> margin-bottom:16px;">
+                        <label for="wpaip-gemini-image-model" style="font-weight:700; color:#c4b5fd; margin-bottom:6px; display:block; font-size:12px; text-transform:uppercase; letter-spacing:0.05em;"><?php _e( 'Modelo de Imagem Gemini', 'wp-ai-publisher' ); ?></label>
+                        <select
+                            id="wpaip-gemini-image-model"
+                            name="<?php echo WPAIP_Settings::OPTION_KEY; ?>[gemini_image_model]"
+                            class="wpaip-dark-input"
+                            style="width:100%;"
+                        >
+                            <?php $saved_gemini_img = $opts['gemini_image_model'] ?? 'gemini-2.5-flash-image'; ?>
+                            <option value="gemini-3-pro-image" <?php selected( $saved_gemini_img, 'gemini-3-pro-image' ); ?>>Gemini 3 Pro Image (Qualidade Estúdio)</option>
+                            <option value="gemini-2.5-flash-image" <?php selected( $saved_gemini_img, 'gemini-2.5-flash-image' ); ?>>Gemini 2.5 Flash Image (Rápido e Econômico)</option>
                         </select>
                     </div>
 
