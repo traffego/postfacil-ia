@@ -4,7 +4,7 @@ Tags: ai, artificial intelligence, openai, gemini, anthropic, content, posts, au
 Requires at least: 6.0
 Tested up to: 6.8
 Requires PHP: 8.1
-Stable tag: 1.0.0
+Stable tag: 1.0.3
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,6 +43,10 @@ Sim. O plugin é compatível com Editor Clássico (TinyMCE) e Gutenberg.
 Não. Os custos de uso das APIs (OpenAI, Google, Anthropic, DeepSeek) são de responsabilidade direta do cliente.
 
 == Changelog ==
+
+= 1.0.3 =
+* Atualização nativa pelo painel Plugins do WordPress conectada ao servidor de licenças.
+* Suporte atualizado para os modelos atuais OpenAI, Gemini, Claude, DeepSeek e imagens.
 
 = 1.0.0 =
 * Lançamento inicial.

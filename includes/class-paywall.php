@@ -153,11 +153,14 @@ class WPAIP_Paywall {
             $opts['license_key'] = WPAIP_Security::encrypt( $key );
             update_option( WPAIP_Settings::OPTION_KEY, $opts );
 
-            // Limpar cache de TODOS os usuários admin para refletir nova chave imediatamente
+            // Limpar cache de TODOS os usuários admin e transient de updates para refletir nova chave imediatamente
             $admin_users = get_users( [ 'role__in' => [ 'administrator', 'editor' ], 'fields' => 'ID' ] );
             foreach ( $admin_users as $uid ) {
                 update_user_meta( (int) $uid, self::CACHE_META_KEY, 1 );
                 update_user_meta( (int) $uid, self::CACHE_TIME_KEY, time() );
+            }
+            if ( class_exists( 'WPAIP_Updater' ) ) {
+                WPAIP_Updater::clear_cache();
             }
 
             return [ 'success' => true, 'message' => $body['message'] ?? 'Licença ativada com sucesso!' ];

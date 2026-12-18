@@ -3,7 +3,7 @@
  * Plugin Name: WP AI Publisher
  * Plugin URI:  https://github.com/
  * Description: Automação inteligente de criação e agendamento de posts com texto e imagens gerados por IA.
- * Version:     1.0.2
+ * Version:     1.0.3
  * Author:      Jônathas Quintanilha (Garré)
  * License:     GPL-2.0-or-later
  * Text Domain: wp-ai-publisher
@@ -14,11 +14,12 @@
 defined( 'ABSPATH' ) || exit;
 
 // ── Constantes ───────────────────────────────────────────────────────────────
-define( 'WPAIP_VERSION',            '1.0.2' );
+define( 'WPAIP_VERSION',            '1.0.3' );
+define( 'WPAIP_PLUGIN_FILE',        __FILE__ );
 define( 'WPAIP_PLUGIN_DIR',         plugin_dir_path( __FILE__ ) );
 define( 'WPAIP_PLUGIN_URL',         plugin_dir_url( __FILE__ ) );
 define( 'WPAIP_SLUG',               'wp-ai-publisher' );
-define( 'WPAIP_LICENSE_SERVER_URL', 'https://radiant-purple-rhinoceros-92.hostingersite.com/' );
+define( 'WPAIP_LICENSE_SERVER_URL', 'https://postfacil-license.usetecnologias.com.br/' );
 
 // ── Autoload ──────────────────────────────────────────────────────────────────
 spl_autoload_register( function ( string $class ): void {
@@ -37,6 +38,7 @@ spl_autoload_register( function ( string $class ): void {
 require_once WPAIP_PLUGIN_DIR . 'includes/class-security.php';
 require_once WPAIP_PLUGIN_DIR . 'includes/class-settings.php';
 require_once WPAIP_PLUGIN_DIR . 'includes/class-paywall.php';
+require_once WPAIP_PLUGIN_DIR . 'includes/class-updater.php';
 require_once WPAIP_PLUGIN_DIR . 'includes/class-llm.php';
 require_once WPAIP_PLUGIN_DIR . 'includes/class-image.php';
 require_once WPAIP_PLUGIN_DIR . 'includes/class-media.php';
@@ -55,5 +57,6 @@ function wpaip_uninstall(): void {
 add_action( 'plugins_loaded', function (): void {
     WPAIP_Settings::init();
     WPAIP_Paywall::init();
+    WPAIP_Updater::init();
     WPAIP_Metabox::init();
 } );
